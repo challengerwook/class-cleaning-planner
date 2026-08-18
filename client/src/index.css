@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root { --radius: .65rem; --primary: #1f3b67; --primary-foreground: #fff; --background: #f7f4ee; --foreground: #213044; --card: #fffdf9; --card-foreground: #213044; --popover: #fffdf9; --popover-foreground: #213044; --secondary: #eeeae2; --secondary-foreground: #46515d; --muted: #eeeae2; --muted-foreground: #727b82; --accent: #d66a4a; --accent-foreground: #fff; --destructive: #b94e4e; --destructive-foreground: #fff; --border: #ded9ce; --input: #d8d2c6; --ring: #6b92c8; }
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground; font-family: "Noto Sans KR", system-ui, sans-serif; }
+  button, input, textarea, select { font: inherit; }
+  button:active { transform: scale(.98); }
+}
+
+@layer components {
+  .font-display { font-family: "DM Sans", "Noto Sans KR", sans-serif; }
+  .text-ink { color: #213044; }
+  .nav-item { @apply flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-[#66717b] transition-all duration-150 hover:bg-[#e8e3d9] hover:text-[#213044]; }
+  .nav-item-active { @apply bg-[#fffdf9] font-bold text-[#1f3b67] shadow-[0_5px_18px_rgba(59,55,47,.06)]; }
+  .nav-item-active svg:last-child { color: #d66a4a; }
+  .nav-item svg:first-child { color: #8998a4; }
+  .status-dot { @apply inline-block size-2 rounded-full bg-[#7baa82] shadow-[0_0_0_4px_rgba(123,170,130,.15)]; }
+  .panel-card { @apply rounded-lg border-[#cfc9bc] bg-[#fffdf9] shadow-none; }
+  .metric-card { @apply rounded-lg border-[#cfc9bc] bg-[#fffdf9] shadow-none; }
+  .metric-icon { @apply flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#e8eef9] text-[#31588e]; }
+  .section-kicker { @apply mb-1 border-b border-[#ded9ce] pb-1 text-[10px] font-bold uppercase tracking-[.18em] text-[#c15d41]; }
+  .field-label { @apply text-sm font-semibold text-[#213044]; }
+  .segmented { @apply flex rounded-lg border border-[#d8d1c5] bg-[#f4f1eb] p-1; }
+  .segmented button { @apply rounded-md px-3 py-1.5 text-xs font-semibold text-[#727b82] transition-colors; }
+  .segmented-active { @apply bg-white text-[#1f3b67] shadow-sm; }
+  .mobile-tab { @apply whitespace-nowrap border-b-2 border-transparent px-3 pb-3 text-sm font-semibold text-muted-foreground; }
+  .mobile-tab-active { @apply border-[#d66a4a] text-[#1f3b67]; }
+  .stat-card { @apply rounded-xl border p-4; }
+  .stat-navy { @apply border-[#bdcce1] bg-[#eaf0fa] text-[#23477f]; }
+  .stat-green { @apply border-[#bfd5c1] bg-[#eaf4e9] text-[#315a39]; }
+  .stat-blue { @apply border-[#c5d4e8] bg-[#eef3fa] text-[#31588e]; }
+  .stat-coral { @apply border-[#e7c3b7] bg-[#fff0eb] text-[#a8523a]; }
+  .legend-dot { @apply mr-1 inline-block size-2 rounded-full; }
+  .calendar-head { @apply border-r border-b border-[#dfe3e7] bg-[#f2f5f7] py-2 text-center text-xs font-bold text-[#687783]; }
+  .calendar-cell { @apply min-h-[115px] border-r border-b border-[#dfe3e7] bg-[#fffdf9] p-2.5 transition-colors hover:bg-[#fbfaf7] sm:min-h-[128px] sm:p-3; }
+  .calendar-weekend { @apply bg-[#faf8f3]; }
+  .calendar-muted { @apply bg-[#f8f8f6]; }
+  .calendar-duty { @apply rounded-md bg-[#e8eef9] px-2 py-1 text-[#31588e]; }
+  .calendar-duty span, .calendar-clean span { @apply mr-1 text-[9px] font-bold uppercase tracking-wide opacity-70; }
+  .calendar-clean { @apply rounded-md bg-[#e8f2e7] px-2 py-1 text-[#315a39]; }
+  .data-table { @apply w-full border-collapse text-sm; }
+  .data-table th { @apply sticky top-0 bg-[#f3f0e9] px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[.12em] text-[#66717b]; }
+  .data-table td { @apply border-t border-[#ece7df] px-4 py-3 align-top; }
+  .data-table tr:hover td { @apply bg-[#fcfbf8]; }
+  .count-badge { @apply inline-flex min-w-8 justify-center rounded-md px-2 py-1 text-xs font-bold; }
+  .count-green { @apply bg-[#e8f2e7] text-[#315a39]; }
+  .count-blue { @apply bg-[#e8eef9] text-[#31588e]; }
+  .print-card { @apply flex items-center gap-3 rounded-xl border border-[#ded9ce] bg-[#fffdf9] p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#b8c4ce] hover:shadow-lg; }
+  .print-card-active { @apply border-[#d7a99b] bg-[#fff4ef]; }
+  .print-sheet { @apply rounded-xl border border-[#d8d1c5] bg-white p-5 shadow-[0_12px_35px_rgba(71,65,55,.055)] sm:p-8; }
+  .print-day { @apply min-h-[82px] rounded-lg border border-[#dce5e1] bg-[#f5faf4] p-3; }
+  .animate-in { animation: rise-in 240ms cubic-bezier(.23,1,.32,1) both; }
+}
+
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.brand-mark { display:flex; width:32px; height:32px; flex-direction:column; justify-content:center; gap:2px; border-radius:9px; background:#1f3b67; padding:7px; box-shadow: 0 5px 12px rgba(31,59,103,.22); }
+.brand-mark span { display:block; height:2px; border-radius:999px; background:#e7b29f; transform-origin:left center; }
+.brand-mark span:nth-child(1){ width:82%; }
+.brand-mark span:nth-child(2){ width:54%; background:#fff; transform:translate(4px, 2px) rotate(35deg); }
+.brand-mark span:nth-child(3){ width:58%; background:#e7b29f; transform:translate(11px, -1px) rotate(-35deg); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media print { @page { size: A4 landscape; margin: 10mm; } body { background:#fff !important; } .print-sheet { box-shadow:none; border:0; padding:0; } .print-day { break-inside:avoid; } }
